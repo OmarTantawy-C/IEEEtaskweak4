@@ -1,0 +1,57 @@
+1-sdrc.starbucks.com - Information Disclosure via unsecured attachment.
+The researcher discovered a high-severity XSS vulnerability. After Starbucks confirmed this vulnerability and advised this asset was not in scope.
+The researcher also discovered unsecured attachment directory which elevated this to a critical report.
+
+2-Sensitive Information Disclosure https://cards-dev.twitter.com
+Visiting: https://cards-dev.twitter.com/keys/
+triggered a JSON file download containing sensitive credentials.
+Sensitive configuration file was stored in a publicly accessible path No authentication or access control
+
+3-HTML injection and information disclosure in support panel
+The researcher injected a HTML payload in a form field "><img src="[SERVER]"> Payload was rendered unsanitized
+and browser executed the injected HTML.
+The injected <img> forced the admin’s browser to request attacker-controlled server
+This leaked: Private IP addresses, User-Agent strings, Device/browser details
+Th root cause was Lack of input sanitization
+
+4-information disclosure to curl
+The researcher reported that pages can be accessed publicly via the wayback machine potentially exposing confidential data. But in reality this is not a vulnerability The wayback machine intentionally archives publicly accessible web pages and Only stores content that was publicly reachable at crawl time not blocked by robots/exclusion rules so it doesn't bypass any authentication or give access to private data
+
+5-Vine all registered user Private/sensitive information disclosure .[ Ip address/phone no/email and many other informations ].
+Vine Archive API exposed sensitive user account data. Depending on the account linkage, the API could leak: Email addresses, Phone numbers, IP-related metadata, Other associated account identifiers.
+The cause of this was a newly launched feature with Insufficient access control on API endpoints and Insufficient access control on API endpoints which made the API return more user data than necessary for its intended function.
+
+6-Improper Access Control Allows Trip Hijacking and Passenger/Driver PII Disclosure.
+The API failed to verify that the authenticated user actually owned or was authorized for the provided trip_id.
+this was caused by in insufficient authorization checks the Backend trusted trip_id supplied by client and didn't validate session trip ownership and binding role (driver vs passenger) consistency. For passengers thi could Force them into a ride they did not accept and Expose their personally identifiable information (PII) to a driver.
+
+7-Public google drive link Exposes Military Orders Containing PII (Name, SSN etc..) and Operational Details.
+A web application exposed a read-only link that contained a reference to a public/shared Google Drive folder. That folder contained an “Internal / Orders” directory with PDF documents. The PDFs contained highly sensitive personal data: Full names, Social Security Numbers, Home addresses, Marital status/dependents, security clearance levels. This was caused by a misconfigured sharing/ exposure chain.
+
+8-Disclosure of User Information
+The public WordPress RSET API endpoint: 
+https://nordvpn.com/wp-json/wp/v2/users/
+https://nordvpn.com/?rest_route=/wp/v2/users/
+was accessible without authentication, allowing anyone to retrieve a list of registered WordPress users.
+This API response included: User IDs, Display names, Usernames/slugs, Gravatar/avatar hashes.
+This was caused by the lack of Authentication requirement to the endpoint /wp/v2/users/.
+
+9-Information Disclosure when /invitations/<token>.json is not yet accepted.
+report summary (human-written by staff) accidentally exposed a live invitation token URL, which could be used to access sensitive data: https://hackerone.com/invitations/<token>.json This endpoint returned sensitive invitation metadata. When the token was queried, the API response included: Researcher email address, Private program details (team handle, name, state), Invitation status and metadata, Token associated with a pending report invitation.
+
+10-Username Information Disclosure via Json response - Using parameter number Intruder.
+The Discourse forum JSON endpoints exposed structured community data without proper restriction or awareness of sensitivity.Affected endpoints:
+https://community.brave.com/c/brave-feature-requests.json
+https://community.brave.com/c/beta-builds/<id>.json
+What the researcher did
+Iterated numeric category IDs:
+/c/beta-builds/38.json
+/c/beta-builds/39.json
+/c/beta-builds/40.json
+Observed valid JSON responses returned for multiple IDs 
+Used tools like Burp Intruder to automate enumeration
+The JSON responses exposed:
+Usernames
+Topic/category metadata
+Forum structure information
+Potentially user-generated content tied to accounts

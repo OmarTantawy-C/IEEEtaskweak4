@@ -1,0 +1,15 @@
+Operators
+site:		Restrict to a domain
+filetype:	Search specific file types
+intitle:	Keyword in page title
+inurl:		Keyword in URL
+intext:		Keyword in page content
+cache:		cache:example.com
+related:	Similar websites
+link:		Finds pages that link to a specific URL
+Characters and Modifiers
+"" (Quotes):	Searches for an exact phrase
+- (Minus):	Excludes a keyword or site from the results
+* (Wildcard):	Acts as a placeholder for unknown words in a phrase.
+AND:		Both terms required
+OR		Either term
